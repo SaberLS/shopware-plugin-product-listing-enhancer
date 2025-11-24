@@ -8,12 +8,16 @@ use Shopware\Core\Framework\Plugin\Context\DeactivateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
+use Shopware\Core\System\CustomField\CustomFieldTypes;
+use \Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use \Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 
 class ProductListingEnhancer extends Plugin
 {
-    public function install(InstallContext $installContext): void
+      public function install(InstallContext $installContext): void
     {
-        // Do stuff such as creating a new payment method
+        parent::install($installContext);
+        $this->createCustomFields($installContext);
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -24,7 +28,67 @@ class ProductListingEnhancer extends Plugin
             return;
         }
 
-        // Remove or deactivate the data created by the plugin
+        $this->removeCustomFields($uninstallContext);
+    }
+
+    private function createCustomFields(InstallContext $context): void
+    {
+        //
+        $customFieldSetRepository = $this->container->get('custom_field_set.repository');
+
+        // if doesn't exists create new one
+        $customFieldSetRepository->upsert([
+            [
+                'name' => 'product_listing_enhancer', // technical name
+                'config' => [
+                    'label' => [
+                        'en-GB' => 'Product Listing Enhancer',
+                        'de-DE' => 'Produktlisten-Erweiterer'
+                    ]
+                ],
+                'customFields' => [
+                    [
+                        'name' => 'product_listing_enhancer_additional_text',
+                        'type' => CustomFieldTypes::HTML,
+                        'config' => [
+                            'type' => 'html',
+                            'label' => [
+                                'en-GB' => 'Additional Description Text',
+                                'de-DE' => 'Zusätzlicher Beschreibungstext'
+                            ],
+                            'customFieldType' => 'textEditor',
+                            'customFieldPosition' => 1, // display order in admin
+                            'componentName' => 'sw-text-editor',  // vue component to use
+                        ]
+                    ]
+                ],
+                'relations' => [
+                    [
+                        'entityName' => 'product' // attach to product
+                    ]
+                ]
+            ]
+        ], $context->getContext());
+    }
+
+    private function removeCustomFields(UninstallContext $context): void
+    {
+        $customFieldSetRepository = $this->container->get('custom_field_set.repository');
+
+        $criteria = new Criteria();
+        $criteria->addFilter(
+            new EqualsFilter('name', 'product_listing_enhancer')
+        );
+
+        $customFieldSetIds = $customFieldSetRepository->searchIds($criteria, $context->getContext());
+
+        if ($customFieldSetIds->getTotal() > 0) {
+            $ids = array_map(static function ($id) {
+                return ['id' => $id];
+            }, $customFieldSetIds->getIds());
+
+            $customFieldSetRepository->delete($ids, $context->getContext());
+        }
     }
 
     public function activate(ActivateContext $activateContext): void

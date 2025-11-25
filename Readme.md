@@ -23,21 +23,21 @@
 
 - [x] Tekst z custom field wyświetlany **pod opisem lub tytułem produktu** na
       stronie kategorii/listingu
-- [ ] Implementacja **dwóch trybów wyświetlania** (konfigurowalne):
+- [x] Implementacja **dwóch trybów wyświetlania** (konfigurowalne):
 
 #### Tryb 1: _Full Text Mode_ (domyślny)
 
-- [ ] Wyświetl tylko pierwsze 3 linie tekstu (CSS `line-clamp`)
-- [ ] Dodaj przycisk **Read more** (`|trans`)
-- [ ] Po kliknięciu: rozwiń tekst inline (bez popup)
-- [ ] Po rozwinięciu przycisk zmienia się na **Read less** (`|trans`)
-- [ ] Po kliknięciu **Read less**: zwiń z powrotem do 3 linii
+- [x] Wyświetl tylko pierwsze 3 linie tekstu (CSS `line-clamp`)
+- [x] Dodaj przycisk **Read more** (`|trans`)
+- [x] Po kliknięciu: rozwiń tekst inline (bez popup)
+- [x] Po rozwinięciu przycisk zmienia się na **Read less** (`|trans`)
+- [x] Po kliknięciu **Read less**: zwiń z powrotem do 3 linii
 
 #### Tryb 2: _Popup Mode_
 
-- [ ] Wyświetl preview tekstu (ilość znaków konfigurowalna, domyślnie 100)
-- [ ] Dodaj przycisk **Read more**
-- [ ] Po kliknięciu: otwórz **Bootstrap 5 modal** z pełnym tekstem
+- [x] Wyświetl preview tekstu (ilość znaków konfigurowalna, domyślnie 100)
+- [x] Dodaj przycisk **Read more**
+- [x] Po kliknięciu: otwórz **Bootstrap 5 modal** z pełnym tekstem
 
 ---
 

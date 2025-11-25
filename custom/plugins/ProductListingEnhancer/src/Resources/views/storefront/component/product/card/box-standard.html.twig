@@ -3,52 +3,113 @@
 {% block component_product_box_name %}
     {{ parent() }}
 
-    {% set extraText = product.translated.customFields.product_listing_enhancer_additional_text %}
-    {% if extraText %}
-        <div class="product-additional-text-wrapper">
-            <div class="product-additional-text clamped">
-                {{ extraText|raw }}
+    {# plugin configuration #}
+    {% set mode = config('ProductListingEnhancer.config.displayMode')|default('full') %}
+    {% set previewLength = config('ProductListingEnhancer.config.previewTextLength')|default(100) %}
+
+    {% set additional_text = product.translated.customFields.product_listing_enhancer_additional_text %}
+
+    {% if additional_text %}
+        {% if mode == 'full' %}
+            <div class="product-additional-text-wrapper">
+                <div class="product-additional-text clamped">
+                    {{ additional_text|raw }}
+                </div>
+
+                <button type="button"
+                        class="product-additional-toggle btn btn-link p-0">
+                    {{ "product-listing-enhancer.general.readMore"|trans }}
+                </button>
             </div>
 
-            <button type="button"
-                    class="product-additional-toggle btn btn-link p-0">
-                {{ "product-listing-enhancer.general.readMore"|trans }}
-            </button>
-        </div>
+            <style>
+                .product-additional-text {
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
 
-        <style>
-            .product-additional-text {
-                display: -webkit-box;
-                -webkit-line-clamp: 3;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
+                .product-additional-text.expanded {
+                    -webkit-line-clamp: unset;
+                    max-height: none;
+                }
+            </style>
 
-            .product-additional-text.expanded {
-                -webkit-line-clamp: unset;
-                max-height: none;
-            }
-        </style>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.querySelectorAll('.product-additional-text-wrapper').forEach(function (wrapper) {
+                        const textBlock = wrapper.querySelector('.product-additional-text');
+                        const btn = wrapper.querySelector('.product-additional-toggle');
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                document.querySelectorAll('.product-additional-text-wrapper').forEach(function (wrapper) {
-                    const textBlock = wrapper.querySelector('.product-additional-text');
-                    const btn = wrapper.querySelector('.product-additional-toggle');
+                        btn.addEventListener('click', function () {
+                            const expanded = textBlock.classList.toggle('expanded');
 
-                    btn.addEventListener('click', function () {
-                        const expanded = textBlock.classList.toggle('expanded');
+                            btn.textContent = expanded
+                                ? "{{ 'product-listing-enhancer.general.readLess'|trans }}"
+                                : "{{ 'product-listing-enhancer.general.readMore'|trans }}";
 
-                        if (expanded) {
-                            btn.textContent = "{{ 'product-listing-enhancer.general.readLess'|trans }}";
-                            textBlock.classList.remove('clamped');
-                        } else {
-                            btn.textContent = "{{ 'product-listing-enhancer.general.readMore'|trans }}";
-                            textBlock.classList.add('clamped');
-                        }
+                            textBlock.classList.toggle('clamped', !expanded);
+                        });
                     });
                 });
-            });
-        </script>
+            </script>
+
+        {# POPUP MODE #}
+        {% elseif mode == 'popup' %}
+            {% set preview = additional_text|striptags|slice(0, previewLength) %}
+
+            <div class="product-additional-text-wrapper">
+                <div class="product-additional-text">
+                    {{ preview }}{% if additional_text|length > previewLength %}…{% endif %}
+                </div>
+
+                <button type="button"
+                        class="btn btn-link p-0"
+                        data-bs-toggle="modal"
+                        data-bs-target="#product-text-modal-{{ product.id }}">
+                    {{ "product-listing-enhancer.general.readMore"|trans }}
+                </button>
+            </div>
+
+            {# Modal #}
+            <div class="modal fade"
+                 id="product-text-modal-{{ product.id }}"
+                 tabindex="-1"
+                 aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                {{ product.translated.name }}
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            {{ additional_text|raw }}
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                {{ "product-listing-enhancer.general.readLess"|trans }}
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                /* No clamp in popup */
+                .product-additional-text {
+                    overflow: hidden;
+                }
+            </style>
+
+        {% endif %}
     {% endif %}
 {% endblock %}

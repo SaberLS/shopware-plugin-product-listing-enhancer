@@ -1,13 +1,54 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
-{# Override name block to add additional_text below product name #}
 {% block component_product_box_name %}
     {{ parent() }}
 
-    {# Display additional_text if exists #}
-    {% if product.translated.customFields.product_listing_enhancer_additional_text %}
-        <div class="product-additional-text">
-            {{ product.translated.customFields.product_listing_enhancer_additional_text|raw }}
+    {% set extraText = product.translated.customFields.product_listing_enhancer_additional_text %}
+    {% if extraText %}
+        <div class="product-additional-text-wrapper">
+            <div class="product-additional-text clamped">
+                {{ extraText|raw }}
+            </div>
+
+            <button type="button"
+                    class="product-additional-toggle btn btn-link p-0">
+                {{ "product-listing-enhancer.general.readMore"|trans }}
+            </button>
         </div>
+
+        <style>
+            .product-additional-text {
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .product-additional-text.expanded {
+                -webkit-line-clamp: unset;
+                max-height: none;
+            }
+        </style>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.product-additional-text-wrapper').forEach(function (wrapper) {
+                    const textBlock = wrapper.querySelector('.product-additional-text');
+                    const btn = wrapper.querySelector('.product-additional-toggle');
+
+                    btn.addEventListener('click', function () {
+                        const expanded = textBlock.classList.toggle('expanded');
+
+                        if (expanded) {
+                            btn.textContent = "{{ 'product-listing-enhancer.general.readLess'|trans }}";
+                            textBlock.classList.remove('clamped');
+                        } else {
+                            btn.textContent = "{{ 'product-listing-enhancer.general.readMore'|trans }}";
+                            textBlock.classList.add('clamped');
+                        }
+                    });
+                });
+            });
+        </script>
     {% endif %}
 {% endblock %}

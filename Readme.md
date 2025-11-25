@@ -21,7 +21,7 @@
 
 ### 2. Wyświetlanie na stronie listingu produktów
 
-- [ ] Tekst z custom field wyświetlany **pod opisem lub tytułem produktu** na
+- [x] Tekst z custom field wyświetlany **pod opisem lub tytułem produktu** na
       stronie kategorii/listingu
 - [ ] Implementacja **dwóch trybów wyświetlania** (konfigurowalne):
 

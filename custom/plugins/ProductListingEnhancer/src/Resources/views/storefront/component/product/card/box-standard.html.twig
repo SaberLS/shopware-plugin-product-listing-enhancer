@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{# Override name block to add additional_text below product name #}
+{% block component_product_box_name %}
+    {{ parent() }}
+
+    {# Display additional_text if exists #}
+    {% if product.translated.customFields.product_listing_enhancer_additional_text %}
+        <div class="product-additional-text">
+            {{ product.translated.customFields.product_listing_enhancer_additional_text|raw }}
+        </div>
+    {% endif %}
+{% endblock %}

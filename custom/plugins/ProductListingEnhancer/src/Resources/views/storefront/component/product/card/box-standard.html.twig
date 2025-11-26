@@ -29,11 +29,11 @@
 
             <script>
                 document.addEventListener('DOMContentLoaded', () => {
-
+                    id='{{ product.id }}'
                     const readLess = '{{ "product-listing-enhancer.general.readLess"|trans }}'
                     const readMore = '{{ "product-listing-enhancer.general.readMore"|trans }}'
 
-                    const wrapper = document.querySelector('.product-additional-text-wrapper');
+                    const wrapper = document.querySelector(`.product-additional-text-wrapper[data-product-id="${id}"]`);
                     const additionalText = wrapper.querySelector('.product-additional-text');
                     const btn = wrapper.querySelector('.btn.product-additional-toggle');
 

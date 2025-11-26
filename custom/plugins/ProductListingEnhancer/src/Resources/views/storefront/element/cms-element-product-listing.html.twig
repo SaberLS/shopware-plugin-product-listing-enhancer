@@ -1,0 +1,30 @@
+ {% sw_extends '@Storefront/storefront/element/cms-element-product-listing.html.twig' %}
+
+
+{% block element_product_listing_wrapper %}
+    {# read config value #}
+    {% set desktopCount = config('ProductListingEnhancer.config.desktopCount')|default(4) %}
+    {% set tabletCount = config('ProductListingEnhancer.config.tabletCount')|default(3) %}
+    {% set mobileCount = config('ProductListingEnhancer.config.mobileCount')|default(2) %}
+
+    {% set tabletCol  = 12 / tabletCount %}
+    {% set mobileCol  = 12 / mobileCount %}
+
+    {# Special case: desktopCount = 5 #}
+    {% if desktopCount == 5 %}
+        {% set listingColumns =
+            'col-' ~ mobileCol ~
+            ' col-md-' ~ tabletCol ~
+            ' five-xl-items'
+        %}
+    {% else %}
+        {% set desktopCol = (12 / desktopCount) %}
+        {% set listingColumns =
+            'col-' ~ mobileCol ~
+            ' col-md-' ~ tabletCol ~
+            ' col-xl-' ~ desktopCol
+        %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

@@ -1,0 +1,7 @@
+@import 'mixins/five-items';
+
+@media (min-width: 1200px) {
+  .five-xl-items {
+    @include five-items-per-row;
+  }
+}

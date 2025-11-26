@@ -3,6 +3,17 @@
     "general": {
       "readMore": "Pokaż więcej",
       "readLess": "Pokaż mniej"
+    },
+
+    "product": {
+      "detail": {
+        "tab": {
+          "navigation": "Dodatkowy opis",
+          "content": {
+            "empty": "Dodatkowy opis nie jest dostępny dla tego produktu"
+          }
+        }
+      }
     }
   }
 }

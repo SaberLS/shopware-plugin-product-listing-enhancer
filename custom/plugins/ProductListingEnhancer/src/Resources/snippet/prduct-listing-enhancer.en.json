@@ -3,6 +3,16 @@
     "general": {
       "readMore": "Read more",
       "readLess": "Read less"
+    },
+    "product": {
+      "detail": {
+        "tab": {
+          "navigation": "Additional description",
+          "content": {
+            "empty": "Additoinal description is not available for this product"
+          }
+        }
+      }
     }
   }
 }

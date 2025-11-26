@@ -3,6 +3,17 @@
     "button": {
       "readMore": "Mehr anzeigen",
       "readLess": "Weniger anzeigen"
+    },
+
+    "product": {
+      "detail": {
+        "tab": {
+          "navigation": "Zusätzliche Beschreibung",
+          "content": {
+            "empty": "Für dieses Produkt ist keine weitere Beschreibung verfügbar"
+          }
+        }
+      }
     }
   }
 }

@@ -43,11 +43,11 @@
 
 ### 3. Zakładka na stronie produktu
 
-- [ ] Dodaj nową zakładkę / **TAB** na stronie szczegółów produktu
-- [ ] Nazwa zakładki:
+- [x] Dodaj nową zakładkę / **TAB** na stronie szczegółów produktu
+- [x] Nazwa zakładki:
   - EN: "Additional Description Text" (`|trans`)
-- [ ] Zawartość zakładki: pełny tekst z custom field
-- [ ] Zakładka widoczna **tylko gdy pole zawiera treść**
+- [x] Zawartość zakładki: pełny tekst z custom field
+- [x] Zakładka widoczna **tylko gdy pole zawiera treść**
 
 ---
 

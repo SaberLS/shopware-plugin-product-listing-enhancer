@@ -7,9 +7,9 @@
     "product": {
       "detail": {
         "tab": {
-          "navigation": "Additional description",
+          "navigation": "Additional Description Text",
           "content": {
-            "empty": "Additoinal description is not available for this product"
+            "empty": "Additoinal Description Text is not available for this product"
           }
         }
       }

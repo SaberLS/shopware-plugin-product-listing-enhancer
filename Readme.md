@@ -53,11 +53,11 @@
 
 ### 4. Konfiguracja listingu/kategorii produktów
 
-- [ ] Dodaj opcje konfiguracji w panelu pluginu:
+- [x] Dodaj opcje konfiguracji w panelu pluginu:
   - **Desktop (≥1200px):** 1–6 produktów (domyślnie: 4)
   - **Tablet (768px–1199px):** 1–4 produkty (domyślnie: 3)
   - **Mobile (<768px):** 1–3 produkty (domyślnie: 2)
-- [ ] Użyj **Bootstrap 5 grid system** (`col-*`, `col-md-*`, `col-xl-*`)
+- [x] Użyj **Bootstrap 5 grid system** (`col-*`, `col-md-*`, `col-xl-*`)
 
 ---
 

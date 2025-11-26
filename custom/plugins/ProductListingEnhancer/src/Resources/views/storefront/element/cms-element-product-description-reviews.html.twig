@@ -12,24 +12,26 @@
 {% block element_product_description_reviews_tabs_navigation_review %}
     {{ parent() }}
 
-    <li class="nav-item">
-        <a class="nav-link product-detail-tab-navigation-link review-tab"
-           id="{{ additionalTextTabId }}"
-           data-bs-toggle="tab"
-           data-off-canvas-tabs="true"
-           href="{{ additionalTextTabHref }}"
-           role="tab"
-           aria-controls="{{ additionalTextTabContent }}"
-           aria-selected="false">
+    {% if additionalText %}
+        <li class="nav-item">
+            <a class="nav-link product-detail-tab-navigation-link review-tab"
+               id="{{ additionalTextTabId }}"
+               data-bs-toggle="tab"
+               data-off-canvas-tabs="true"
+               href="{{ additionalTextTabHref }}"
+               role="tab"
+               aria-controls="{{ additionalTextTabContent }}"
+               aria-selected="false">
 
 
-            {{ "product-listing-enhancer.product.detail.tab.navigation"|trans }}
+                {{ "product-listing-enhancer.product.detail.tab.navigation"|trans }}
 
-            <span class="product-detail-tab-navigation-icon">
-                {% sw_icon 'arrow-medium-right' style {'pack':'solid'} %}
-            </span>
-        </a>
-    </li>
+                <span class="product-detail-tab-navigation-icon">
+                    {% sw_icon 'arrow-medium-right' style {'pack':'solid'} %}
+                </span>
+            </a>
+        </li>
+    {% endif %}
 {% endblock %}
 
 
@@ -37,15 +39,13 @@
 {% block element_product_description_reviews_tabs_content_review %}
     {{ parent() }}
 
-    <div class="tab-pane fade show"
-         id="{{ additionalTextTabContent }}"
-         role="tabpanel"
-         aria-labelledby="{{ additionalTextTabId }}">
+    {% if additionalText %}
+        <div class="tab-pane fade show"
+             id="{{ additionalTextTabContent }}"
+             role="tabpanel"
+             aria-labelledby="{{ additionalTextTabId }}">
 
-        {% if additionalText %}
             {{ additionalText|raw }}
-        {% else %}
-            <p>{{ "product-listing-enhancer.product.detail.tab.content.empty"|trans }}</p>
-        {% endif %}
-    </div>
+        </div>
+    {% endif %}
 {% endblock %}

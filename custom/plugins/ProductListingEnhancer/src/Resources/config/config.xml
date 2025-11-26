@@ -30,4 +30,41 @@
           <defaultValue>100</defaultValue>
         </input-field>
     </card>
+
+    <card>
+        <title>Products Per Row Settings</title>
+        <input-field type="int">
+            <name>desktopCount</name>
+            <label>Desktop products per row</label>
+            <min>1</min>
+            <max>6</max>
+            <defaultValue>4</defaultValue>
+            <helpText>
+                Choose how many products to display per row on desktop screens (&gt;1200px).
+                Note: Selecting 5 products will use a special layout class for 5 columns,
+                since the Bootstrap 12-column grid cannot evenly divide 5 items.
+            </helpText>
+        </input-field>
+        <input-field type="int">
+            <name>tabletCount</name>
+            <label>Tablet products per row</label>
+            <min>1</min>
+            <max>4</max>
+            <defaultValue>3</defaultValue>
+            <helpText>
+                Choose how many products to display per row on tablet screens (768px–1199px).
+                Only values between 1 and 4 are allowed.
+            </helpText>
+        </input-field>
+        <input-field type="int">
+            <name>mobileCount</name>
+            <label>Mobile products per row</label>
+            <min>1</min>
+            <max>3</max>
+            <defaultValue>2</defaultValue>
+            <helpText>
+                Choose how many products to display per row on mobile screens (&lt;768px). Only values between 1 and 3 are allowed.
+            </helpText>
+        </input-field>
+    </card>
 </config>

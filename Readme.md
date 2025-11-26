@@ -63,7 +63,7 @@
 
 ### 5. Konfiguracja pluginu
 
-- [ ] Stwórz plik `config.xml` z następującymi opcjami:
+- [x] Stwórz plik `config.xml` z następującymi opcjami:
 
 #### Karta 1: _Text Display Settings_
 

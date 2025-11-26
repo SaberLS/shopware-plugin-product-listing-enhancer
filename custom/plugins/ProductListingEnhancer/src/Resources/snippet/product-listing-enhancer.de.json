@@ -8,10 +8,7 @@
     "product": {
       "detail": {
         "tab": {
-          "navigation": "Zusätzlicher Beschreibungstext",
-          "content": {
-            "empty": "Für dieses Produkt ist keine weitere Beschreibung verfügbar"
-          }
+          "navigation": "Zusätzlicher Beschreibungstext"
         }
       }
     }

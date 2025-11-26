@@ -3,113 +3,99 @@
 {% block component_product_box_name %}
     {{ parent() }}
 
-    {# plugin configuration #}
+    {# Get plugin configuration #}
     {% set mode = config('ProductListingEnhancer.config.displayMode')|default('full') %}
     {% set previewLength = config('ProductListingEnhancer.config.previewTextLength')|default(100) %}
 
+    {# Get additional text from custom field #}
     {% set additionalText = product.translated.customFields.product_listing_enhancer_additional_text %}
 
     {% if additionalText %}
         {% if mode == 'full' %}
-            <div class="product-additional-text-wrapper">
-                <div class="product-additional-text clamped">
+            {# Full #}
+            <div data-product-listing-enhancer="true" data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
+                <div class="product-additional-text collapsed">
                     {{ additionalText|raw }}
                 </div>
 
                 <button type="button"
-                        class="product-additional-toggle btn btn-link p-0">
+                        class="product-additional-toggle mt-2 btn btn-secondary"
+                        aria-expanded="false"
+                        data-read-less-text="{{ 'product-listing-enhancer.general.readLess'|trans }}"
+                        aria-label="{{ 'product-listing-enhancer.general.readMore'|trans }}">
                     {{ "product-listing-enhancer.general.readMore"|trans }}
                 </button>
             </div>
 
-            <style>
-                .product-additional-text {
-                    display: -webkit-box;
-                    -webkit-line-clamp: 3;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                }
-
-                .product-additional-text.expanded {
-                    -webkit-line-clamp: unset;
-                    max-height: none;
-                }
-            </style>
-
             <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    document.querySelectorAll('.product-additional-text-wrapper').forEach(function (wrapper) {
-                        const textBlock = wrapper.querySelector('.product-additional-text');
-                        const btn = wrapper.querySelector('.product-additional-toggle');
+                document.addEventListener('DOMContentLoaded', () => {
 
-                        btn.addEventListener('click', function () {
-                            const expanded = textBlock.classList.toggle('expanded');
+                    const readLess = '{{ "product-listing-enhancer.general.readLess"|trans }}'
+                    const readMore = '{{ "product-listing-enhancer.general.readMore"|trans }}'
 
-                            btn.textContent = expanded
-                                ? "{{ 'product-listing-enhancer.general.readLess'|trans }}"
-                                : "{{ 'product-listing-enhancer.general.readMore'|trans }}";
+                    const wrapper = document.querySelector('.product-additional-text-wrapper');
+                    const additionalText = wrapper.querySelector('.product-additional-text');
+                    const btn = wrapper.querySelector('.btn.product-additional-toggle');
 
-                            textBlock.classList.toggle('clamped', !expanded);
-                        });
-                    });
-                });
+                    btn.addEventListener('click', () => {
+                        additionalText.classList.toggle('collapsed');
+
+                        const isCollapsed = additionalText.classList.contains('collapsed');
+                        const text = isCollapsed ? readMore : readLess;
+
+                        btn.innerText = text;
+                    })
+                })
             </script>
-
-        {# POPUP MODE #}
         {% elseif mode == 'popup' %}
+            {# Popup #}
             {% set preview = additionalText|striptags|slice(0, previewLength) %}
 
-            <div class="product-additional-text-wrapper">
+            <div data-product-listing-enhancer="true" data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
                 <div class="product-additional-text">
                     {{ preview }}{% if additionalText|length > previewLength %}…{% endif %}
                 </div>
 
                 <button type="button"
-                        class="btn btn-link p-0"
+                        class="btn btn-secondary "
                         data-bs-toggle="modal"
-                        data-bs-target="#product-text-modal-{{ product.id }}">
+                        data-bs-target="#product-text-modal-{{ product.id }}"
+                        aria-label="{{ 'product-listing-enhancer.general.readMore'|trans }}">
                     {{ "product-listing-enhancer.general.readMore"|trans }}
                 </button>
             </div>
 
-            {# Modal #}
+            {# Modal for popup mode #}
             <div class="modal fade"
                  id="product-text-modal-{{ product.id }}"
                  tabindex="-1"
+                 aria-labelledby="product-text-modal-label-{{ product.id }}"
                  aria-hidden="true">
                 <div class="modal-dialog modal-dialog-scrollable">
                     <div class="modal-content">
-
                         <div class="modal-header">
-                            <h5 class="modal-title">
+                            <h5 class="modal-title" id="product-text-modal-label-{{ product.id }}">
                                 {{ product.translated.name }}
                             </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="{{ 'product-listing-enhancer.general.close'|trans }}">
+                            </button>
                         </div>
-
                         <div class="modal-body">
                             {{ additionalText|raw }}
                         </div>
-
                         <div class="modal-footer">
                             <button type="button"
-                                    class="btn btn-secondary"
+                                    class="btn btn-secondary mt-2"
                                     data-bs-dismiss="modal">
                                 {{ "product-listing-enhancer.general.readLess"|trans }}
                             </button>
                         </div>
-
                     </div>
                 </div>
             </div>
-
-            <style>
-                /* No clamp in popup */
-                .product-additional-text {
-                    overflow: hidden;
-                }
-            </style>
-
         {% endif %}
     {% endif %}
 {% endblock %}

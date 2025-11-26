@@ -1,0 +1,13 @@
+.product-additional-text {
+  display: -webkit-box;
+  overflow: hidden;
+  line-clamp: unset;
+  -webkit-line-clamp: unset;
+  max-height: none;
+}
+
+.collapsed {
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

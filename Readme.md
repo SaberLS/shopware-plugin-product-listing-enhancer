@@ -1,3 +1,46 @@
+# ProductListingEnhancer – Instalacja
+
+Plugin **ProductListingEnhancer** dla Shopware 6.7
+
+## Wymagania
+
+- Docker i Docker Compose
+- Projekt Shopware 6 w Dockerze
+- Terminal / bash
+
+---
+
+## Instalacja
+
+### 1. Instalacja przez klonowanie repozytorium
+
+```bash
+git clone https://gitlab.com/SaberLS/productlistingenhancer.git productlistingenhancer
+cd productlistingenhancer
+make up
+docker compose exec web composer install
+make setup
+make shell
+bin/console plugin:install --activate ProductListingEnhancer
+bin/console plugin:install --activate SwagPlatformDemoData
+bin/console cache:clear
+```
+
+### 2. Instalacja przez pobranie samego pluginu
+
+```bash
+curl -L -o ProductListingEnhancer.zip "https://gitlab.com/api/v3/projects/SaberLS%2Fproductlistingenhancer/repository/archive.zip?path=custom/plugins/ProductListingEnhancer" \
+&& unzip ProductListingEnhancer.zip \
+&& mkdir -p ./custom/plugins/ProductListingEnhancer \
+&& mv ./*/custom/plugins/ProductListingEnhancer ./custom/plugins/ \
+&& rm -rf productlistingenhancer* \
+&& rm -rf ProductListingEnhancer.zip
+
+make shell
+bin/console plugin:install --activate ProductListingEnhancer
+bin/console cache:clear
+```
+
 ## ✅ Lista zadań
 
 ### 0. Utwórz podstawowy szkielet pluginu

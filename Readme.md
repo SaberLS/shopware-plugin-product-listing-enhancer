@@ -4,9 +4,8 @@ Plugin **ProductListingEnhancer** dla Shopware 6.7
 
 ## Wymagania
 
-- Docker i Docker Compose
-- Projekt Shopware 6 w Dockerze
-- Terminal / bash
+- [Docker i Docker Compose](https://developer.shopware.com/docs/guides/installation/setups/docker.html)
+- Terminal
 
 ---
 
@@ -85,7 +84,7 @@ bin/console cache:clear
   - **Label (EN):** "Additional Description Text"
 - [x] Pole powinno być automatycznie tworzone podczas instalacji pluginu
 - [x] Pole widoczne w panelu administracyjnym w zakładce **Specifications**
-      produktu (custom fields)
+      produktu (custom fields) ![spec](./screenshots/spec.png)
 
 ---
 
@@ -102,12 +101,14 @@ bin/console cache:clear
 - [x] Po kliknięciu: rozwiń tekst inline (bez popup)
 - [x] Po rozwinięciu przycisk zmienia się na **Read less** (`|trans`)
 - [x] Po kliknięciu **Read less**: zwiń z powrotem do 3 linii
+      ![textmode](./screenshots/text.png)
 
 #### Tryb 2: _Popup Mode_
 
 - [x] Wyświetl preview tekstu (ilość znaków konfigurowalna, domyślnie 100)
 - [x] Dodaj przycisk **Read more**
 - [x] Po kliknięciu: otwórz **Bootstrap 5 modal** z pełnym tekstem
+      ![Popup](./screenshots/popup.png)
 
 ---
 
@@ -118,6 +119,7 @@ bin/console cache:clear
   - EN: "Additional Description Text" (`|trans`)
 - [x] Zawartość zakładki: pełny tekst z custom field
 - [x] Zakładka widoczna **tylko gdy pole zawiera treść**
+      ![Tab](./screenshots/detailTab.png)
 
 ---
 
@@ -129,7 +131,7 @@ bin/console cache:clear
   - **Mobile (<768px):** 1–3 produkty (domyślnie: 2)
 - [x] Użyj **Bootstrap 5 grid system** (`col-*`, `col-md-*`, `col-xl-*`)
 
----
+## ![textMode](./screenshots/listing2.png)
 
 ### 5. Konfiguracja pluginu
 
@@ -145,3 +147,5 @@ bin/console cache:clear
 - Products per row – Desktop: integer (1–6, domyślnie: 4)
 - Products per row – Tablet: integer (1–4, domyślnie: 3)
 - Products per row – Mobile: integer (1–3, domyślnie: 2)
+
+![Konfiguracja](./screenshots/settings.png)

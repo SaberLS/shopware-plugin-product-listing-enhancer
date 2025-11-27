@@ -166,4 +166,4 @@ Napotkałem kilka wyzwań specyficznych dla Shopware:
 - Products per row – Tablet: integer (1–4, domyślnie: 3)
 - Products per row – Mobile: integer (1–3, domyślnie: 2)
 
-![Konfiguracja](./screenshots/settings.png)
+![Konfiguracja](./screenshots/settings.png) ![Language](./screenshots/lang.png)

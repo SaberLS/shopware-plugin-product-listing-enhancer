@@ -15,7 +15,7 @@
             {% if mode == 'full' %}
                 {# Full #}
                 {% block component_product_box_additional_full %}
-                    <div data-product-listing-enhancer="true" data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
+                    <div data-product-listing-enhancer="true" data-initiated="false" data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
                         <div class="product-additional-text collapsed">
                             {{ additionalText|raw }}
                         </div>
@@ -24,38 +24,18 @@
                                 class="product-additional-toggle mt-2 btn btn-secondary"
                                 aria-expanded="false"
                                 data-read-less-text="{{ 'product-listing-enhancer.general.readLess'|trans }}"
+                                data-read-more-text="{{ 'product-listing-enhancer.general.readMore'|trans }}"
                                 aria-label="{{ 'product-listing-enhancer.general.readMore'|trans }}">
                             {{ "product-listing-enhancer.general.readMore"|trans }}
                         </button>
                     </div>
-
-                    <script>
-                        document.addEventListener('DOMContentLoaded', () => {
-                            id='{{ product.id }}'
-                            const readLess = '{{ "product-listing-enhancer.general.readLess"|trans }}'
-                            const readMore = '{{ "product-listing-enhancer.general.readMore"|trans }}'
-
-                            const wrapper = document.querySelector(`.product-additional-text-wrapper[data-product-id="${id}"]`);
-                            const additionalText = wrapper.querySelector('.product-additional-text');
-                            const btn = wrapper.querySelector('.btn.product-additional-toggle');
-
-                            btn.addEventListener('click', () => {
-                                additionalText.classList.toggle('collapsed');
-
-                                const isCollapsed = additionalText.classList.contains('collapsed');
-                                const text = isCollapsed ? readMore : readLess;
-
-                                btn.innerText = text;
-                            })
-                        })
-                    </script>
                 {% endblock %}
             {% elseif mode == 'popup' %}
                 {% block component_product_box_additional_popup %}
                     {# Popup #}
                     {% set preview = additionalText|striptags|slice(0, previewLength) %}
 
-                    <div data-product-listing-enhancer="true" data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
+                    <div data-product-id="{{ product.id }}" class="product-additional-text-wrapper">
                         <div class="product-additional-text">
                             {{ preview }}{% if additionalText|length > previewLength %}…{% endif %}
                         </div>

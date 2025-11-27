@@ -22,6 +22,7 @@ make setup
 make shell
 bin/console plugin:install --activate ProductListingEnhancer
 bin/console plugin:install --activate SwagPlatformDemoData
+./bin/build-storefront.sh
 bin/console cache:clear
 ```
 
@@ -37,6 +38,8 @@ curl -L -o ProductListingEnhancer.zip "https://gitlab.com/api/v3/projects/SaberL
 
 make shell
 bin/console plugin:install --activate ProductListingEnhancer
+./bin/build-storefront.sh
+
 bin/console cache:clear
 ```
 
@@ -66,6 +69,21 @@ bin/console cache:clear
 ### 3. Tryb wyświetlania i długość tekstu
 
 - Dodanie konfigurowalnej liczby linii w Full Text Mode
+
+## Najtrudniejsze elementy projektu
+
+Napotkałem kilka wyzwań specyficznych dla Shopware:
+
+- **Rejestracja pluginu w JavaScript** – zrozumienie, jak działa system
+  PluginManager w Shopware i jak poprawnie zarejestrować własny plugin, aby
+  działał w frontendzie.
+- **Szukanie i modyfikacja komponentów Twig** – konieczność dokładnego
+  zlokalizowania odpowiednich bloków w plikach Twig sklepu, aby wstrzyknąć
+  własny kod bez nadpisywania oryginalnych szablonów.
+- **Specyficzna struktura plików** – Shopware wymaga bardzo dokładnego
+  rozmieszczenia plików pluginu (JS, CSS, Twig, config.xml) w określonych
+  folderach, inaczej plugin nie zostanie wykryty lub nie będzie działał
+  poprawnie.
 
 ## ✅ Lista zadań
 

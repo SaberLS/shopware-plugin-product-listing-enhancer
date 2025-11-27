@@ -41,6 +41,33 @@ bin/console plugin:install --activate ProductListingEnhancer
 bin/console cache:clear
 ```
 
+## Możliwości rozwoju pluginu
+
+### 1. Liczba produktów na wiersz (Products per row)
+
+- Dodanie więcej breakpointów (np. XL >1600px, SM <576px)
+- Dostosowanie liczby produktów dla niestandardowych rozdzielczości
+- Możliwość definiowania osobnych ustawień dla trybu landscape / portrait na
+  urządzeniach mobilnych
+
+---
+
+### 2. Miejsce wyświetlania dodatkowego tekstu
+
+**Obecnie:** Pod tytułem
+
+- Dodanie konfiguracji, która pozwoli wybrać miejsce wyświetlania z poziomu
+  panelu administracyjnego
+- Opcja wyświetlania tekstu w innych miejscach listingu, np. opisem produktum,
+  nad ceną
+- Możliwość przypisania różnych miejsc dla różnych kategorii produktów
+
+---
+
+### 3. Tryb wyświetlania i długość tekstu
+
+- Dodanie konfigurowalnej liczby linii w Full Text Mode
+
 ## ✅ Lista zadań
 
 ### 0. Utwórz podstawowy szkielet pluginu

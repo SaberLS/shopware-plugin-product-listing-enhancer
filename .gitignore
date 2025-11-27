@@ -17,4 +17,5 @@
 /auth.json
 /install.lock
 /public/asset-manifest.json
+**/dist/**
 ###< shopware/core ###
